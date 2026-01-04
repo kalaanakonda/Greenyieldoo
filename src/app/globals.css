@@ -164,14 +164,17 @@
         opacity: 0.4;
     }
     .audit-square {
-        background: rgba(16, 185, 129, 0);
+        background: transparent;
         border: 1px solid rgba(16, 185, 129, 0.1);
         border-radius: 2px;
-        animation: square-glow 2s ease-out infinite;
-        animation-play-state: paused;
+        transition: background-color 0.3s ease;
     }
+
     .glass-card:hover .audit-square {
-        animation-play-state: running;
+        animation-name: square-fill;
+        animation-duration: 0.5s;
+        animation-timing-function: ease-out;
+        animation-fill-mode: forwards;
     }
 
     .graph-path {
@@ -317,9 +320,14 @@
   }
 }
 
-@keyframes square-glow {
-    0%, 100% { background: transparent; box-shadow: none; }
-    50% { background: hsla(var(--primary), 0.5); box-shadow: 0 0 10px hsla(var(--primary), 0.3); }
+@keyframes square-fill {
+    from { 
+        background: transparent; 
+    }
+    to { 
+        background: hsla(var(--primary), 0.5); 
+        box-shadow: 0 0 10px hsla(var(--primary), 0.3);
+    }
 }
 
 @keyframes lightning-flicker {
