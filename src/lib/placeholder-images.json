@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "btc",
+      "description": "Bitcoin logo",
+      "imageUrl": "https://cryptologos.cc/logos/bitcoin-btc-logo.svg",
+      "imageHint": "bitcoin logo"
+    },
+    {
+      "id": "eth",
+      "description": "Ethereum logo",
+      "imageUrl": "https://cryptologos.cc/logos/ethereum-eth-logo.svg",
+      "imageHint": "ethereum logo"
+    },
+    {
+      "id": "sol",
+      "description": "Solana logo",
+      "imageUrl": "https://cryptologos.cc/logos/solana-sol-logo.svg",
+      "imageHint": "solana logo"
+    },
+    {
+      "id": "usdc",
+      "description": "USDC logo",
+      "imageUrl": "https://cryptologos.cc/logos/usd-coin-usdc-logo.svg",
+      "imageHint": "usdc logo"
+    },
+    {
+      "id": "usdt",
+      "description": "Tether logo",
+      "imageUrl": "https://cryptologos.cc/logos/tether-usdt-logo.svg",
+      "imageHint": "tether logo"
+    },
+    {
+      "id": "link",
+      "description": "Chainlink logo",
+      "imageUrl": "https://cryptologos.cc/logos/chainlink-link-logo.svg",
+      "imageHint": "chainlink logo"
+    },
+    {
+      "id": "matic",
+      "description": "Polygon Matic logo",
+      "imageUrl": "https://cryptologos.cc/logos/polygon-matic-logo.svg",
+      "imageHint": "polygon logo"
+    },
+    {
+      "id": "aave",
+      "description": "Aave logo",
+      "imageUrl": "https://cryptologos.cc/logos/aave-aave-logo.svg",
+      "imageHint": "aave logo"
+    }
+  ]
 }
