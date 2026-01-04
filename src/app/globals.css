@@ -167,9 +167,11 @@
         background: rgba(16, 185, 129, 0);
         border: 1px solid rgba(16, 185, 129, 0.1);
         border-radius: 2px;
+        animation: square-glow 2s ease-out infinite;
+        animation-play-state: paused;
     }
     .glass-card:hover .audit-square {
-        animation: square-glow 1.5s ease-out infinite;
+        animation-play-state: running;
     }
 
     .graph-path {

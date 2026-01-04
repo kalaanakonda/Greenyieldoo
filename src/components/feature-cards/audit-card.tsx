@@ -3,26 +3,33 @@
 import { ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-const GRID_SIZE = 36;
+const GRID_SIZE = 6; // 6x6 grid
 
 export default function AuditCard() {
   const [squares, setSquares] = useState<number[]>([]);
 
   useEffect(() => {
-    // Pre-generate the array of squares to avoid direct DOM manipulation in useEffect
-    if (squares.length === 0) {
-      setSquares(Array.from(Array(GRID_SIZE).keys()));
+    const newSquares = [];
+    for (let i = 0; i < GRID_SIZE; i++) {
+      for (let j = 0; j < GRID_SIZE; j++) {
+        // Calculate distance from center for staggered delay
+        const centerX = (GRID_SIZE - 1) / 2;
+        const centerY = (GRID_SIZE - 1) / 2;
+        const distance = Math.sqrt(Math.pow(i - centerX, 2) + Math.pow(j - centerY, 2));
+        newSquares.push(distance);
+      }
     }
-  }, [squares.length]);
+    setSquares(newSquares);
+  }, []);
 
   return (
     <div className="glass-card rounded-3xl p-6 flex flex-col justify-center items-center text-center group h-full">
       <div className="audit-grid">
-        {squares.map((i) => (
+        {squares.map((distance, i) => (
           <div
             key={i}
             className="audit-square"
-            style={{ animationDelay: `${i * 0.05}s` }}
+            style={{ animationDelay: `${distance * 0.08}s` }}
           />
         ))}
       </div>
