@@ -1,26 +1,31 @@
 "use client";
 
 import { ShieldCheck } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
+
+const GRID_SIZE = 36;
 
 export default function AuditCard() {
-  const gridRef = useRef<HTMLDivElement>(null);
-  
+  const [squares, setSquares] = useState<number[]>([]);
+
   useEffect(() => {
-    const grid = gridRef.current;
-    if (grid && grid.childElementCount === 0) { // Only run once
-      for (let i = 0; i < 36; i++) {
-        const square = document.createElement('div');
-        square.className = 'audit-square';
-        square.style.animationDelay = (i * 0.05) + 's';
-        grid.appendChild(square);
-      }
+    // Pre-generate the array of squares to avoid direct DOM manipulation in useEffect
+    if (squares.length === 0) {
+      setSquares(Array.from(Array(GRID_SIZE).keys()));
     }
-  }, []);
+  }, [squares.length]);
 
   return (
     <div className="glass-card rounded-3xl p-6 flex flex-col justify-center items-center text-center group h-full">
-      <div ref={gridRef} className="audit-grid"></div>
+      <div className="audit-grid">
+        {squares.map((i) => (
+          <div
+            key={i}
+            className="audit-square"
+            style={{ animationDelay: `${i * 0.05}s` }}
+          />
+        ))}
+      </div>
       <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mb-3 z-10">
         <ShieldCheck className="w-5 h-5 text-primary" />
       </div>

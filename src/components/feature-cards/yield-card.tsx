@@ -9,7 +9,7 @@ export default function YieldCard() {
       </div>
       <div>
         <h3 className="text-xl font-headline text-white mb-2">Automated Yield Arbitrage</h3>
-        <p className="text-xs text-muted-foreground leading-relaxed">Our smart-routing engine scans 40+ decentralized exchanges to find the highest risk-adjusted yield for your stablecoins every second.</p>
+        <p className="text-sm text-muted-foreground leading-relaxed">Our smart-routing engine scans 40+ decentralized exchanges to find the highest risk-adjusted yield for your stablecoins every second.</p>
       </div>
     </div>
   );
