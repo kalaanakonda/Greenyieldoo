@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section id="hero" className="min-h-[72vh] flex flex-col items-center justify-center pt-16 md:pt-24 px-6">
+    <section id="hero" className="min-h-[72vh] flex flex-col items-center justify-center pt-8 md:pt-12 px-6">
       <div className="max-w-4xl w-full text-center z-20">
         <h1 className="text-4xl md:text-5xl lg:text-6xl mb-6 hero-gradient-text leading-[1.1] tracking-tight mx-auto max-w-2xl">
           Money that moves <br/>at the speed of light.
