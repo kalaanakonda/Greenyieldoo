@@ -10,11 +10,10 @@ export default function AuditCard() {
 
   useEffect(() => {
     const newSquares = [];
+    const centerX = (GRID_SIZE - 1) / 2;
+    const centerY = (GRID_SIZE - 1) / 2;
     for (let i = 0; i < GRID_SIZE; i++) {
       for (let j = 0; j < GRID_SIZE; j++) {
-        // Calculate distance from center for staggered delay
-        const centerX = (GRID_SIZE - 1) / 2;
-        const centerY = (GRID_SIZE - 1) / 2;
         const distance = Math.sqrt(Math.pow(i - centerX, 2) + Math.pow(j - centerY, 2));
         newSquares.push(distance);
       }
