@@ -148,33 +148,37 @@
         background-color: rgba(16, 185, 129, 0.12) !important;
     }
 
-    .audit-grid {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        grid-template-rows: repeat(6, 1fr);
-        gap: 4px;
-        position: absolute;
-        inset: 0;
-        padding: 20px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        z-index: 0;
+    .audit-grid-plus {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 4px;
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
     }
-    .glass-card:hover .audit-grid {
-        opacity: 0.4;
+    .glass-card:hover .audit-grid-plus {
+        opacity: 0.3;
     }
-    .audit-square {
-        background: transparent;
-        border: 1px solid rgba(16, 185, 129, 0.1);
-        border-radius: 2px;
-        transition: background-color 0.3s ease;
+    .audit-plus {
+      color: transparent;
+      font-size: 1.2rem;
+      font-weight: 200;
+      line-height: 1;
+      text-align: center;
+      transition: all 0.3s ease;
+      will-change: color, text-shadow;
     }
 
-    .glass-card:hover .audit-square {
-        animation-name: square-fill;
-        animation-duration: 0.5s;
-        animation-timing-function: ease-out;
+    .glass-card:hover .audit-plus {
+        animation-name: wave-glow;
+        animation-duration: 1.2s;
+        animation-timing-function: ease-in-out;
         animation-fill-mode: forwards;
+        animation-iteration-count: infinite;
     }
 
     .graph-path {
@@ -320,13 +324,18 @@
   }
 }
 
-@keyframes square-fill {
-    from { 
-        background: transparent; 
+@keyframes wave-glow {
+    0% {
+        color: transparent;
+        text-shadow: none;
     }
-    to { 
-        background: hsla(var(--primary), 0.5); 
-        box-shadow: 0 0 10px hsla(var(--primary), 0.3);
+    40% {
+        color: hsl(var(--primary));
+        text-shadow: 0 0 12px hsl(var(--primary));
+    }
+    80%, 100% {
+        color: transparent;
+        text-shadow: none;
     }
 }
 
